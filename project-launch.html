@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kyra Hu — 2025 ANTHBOT New Product Launch. A three-phase social media campaign driving brand awareness for a global dealer conference.">
+<title>2025 New Product Launch — Kyra Hu</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;background:#0a0a14;color:#e0e0e0;line-height:1.6;overflow-x:hidden}
+  ::selection{background:#6c5ce7;color:#fff}
+  #bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  [data-en]{display:none}
+  html[lang="en"] [data-zh]{display:none}
+  html[lang="en"] [data-en]{display:inline}
+  html[lang="en"] [data-en-i]{display:inline!important}
+  html[lang="zh-CN"] [data-zh]{display:inline}
+  html[lang="zh-CN"] [data-en]{display:none}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0.9rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,20,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(108,92,231,0.15)}
+  .nav-left{display:flex;align-items:center;gap:2rem}
+  .nav-logo{font-weight:800;font-size:1.3rem;color:#fff;text-decoration:none;letter-spacing:-0.5px}
+  .nav-logo span{color:#6c5ce7}
+  .nav-back{color:#aaa;text-decoration:none;font-size:0.85rem;transition:color 0.3s}
+  .nav-back:hover{color:#fff}
+  .lang-toggle{display:flex;align-items:center;gap:0;border:1px solid rgba(108,92,231,0.25);border-radius:20px;overflow:hidden;cursor:pointer;font-size:0.75rem;font-weight:600;letter-spacing:0.5px;background:rgba(255,255,255,0.03)}
+  .lang-opt{padding:0.35rem 0.8rem;transition:all 0.3s;color:#666;user-select:none}
+  .lang-opt.active{background:linear-gradient(135deg,#6c5ce7,#a855f7);color:#fff}
+
+  section{position:relative;z-index:1;padding:5rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-label{display:inline-block;font-size:0.78rem;letter-spacing:3px;color:#6c5ce7;text-transform:uppercase;margin-bottom:0.6rem;font-weight:600}
+  .section-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.8rem;color:#fff;line-height:1.2}
+  .section-sub{color:#888;max-width:650px;margin-bottom:2.5rem;font-size:1rem}
+
+  /* ===== HERO ===== */
+  #hero{padding-top:7rem;padding-bottom:2rem}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .hero-badge{display:inline-block;padding:0.35rem 1rem;margin-bottom:1.2rem;border:1px solid rgba(108,92,231,0.3);border-radius:50px;font-size:0.78rem;color:#a78bfa;letter-spacing:1px;background:rgba(108,92,231,0.05)}
+  .hero-title{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.15;letter-spacing:-1.5px;margin-bottom:1rem;background:linear-gradient(135deg,#fff 0%,#a78bfa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-info{display:flex;flex-wrap:wrap;gap:1rem 2.5rem}
+  .hero-info-item{display:flex;flex-direction:column}
+  .hero-info-item .key{font-size:0.7rem;color:#777;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.2rem}
+  .hero-info-item .val{font-size:0.92rem;color:#ccc;font-weight:500}
+  .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem}
+  .metric-card{background:rgba(255,255,255,0.03);border:1px solid rgba(108,92,231,0.12);border-radius:14px;padding:1.5rem 1rem;text-align:center;transition:all 0.3s;position:relative;overflow:hidden}
+  .metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(108,92,231,0.3),transparent)}
+  .metric-card:hover{transform:translateY(-3px);border-color:rgba(108,92,231,0.3)}
+  .metric-number{font-size:2.2rem;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,#a78bfa,#6c5ce7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .metric-label{font-size:0.75rem;color:#777;margin-top:0.2rem;font-weight:500}
+
+  /* ===== OVERVIEW ===== */
+  #overview{padding-top:1rem}
+  .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .overview-text p{color:#aaa;font-size:0.95rem;margin-bottom:0.9rem;line-height:1.75}
+  .overview-text .hl{color:#a78bfa;font-weight:600}
+  .role-list{list-style:none}
+  .role-list li{color:#bbb;font-size:0.88rem;margin-bottom:0.5rem;padding-left:1.2rem;position:relative;line-height:1.6}
+  .role-list li::before{content:'→';position:absolute;left:0;color:#6c5ce7;font-weight:700}
+
+  /* ===== PHASE HEADER ===== */
+  .phase-header{text-align:center;margin:3.5rem 0 2rem}
+  .phase-num{font-size:5rem;font-weight:900;color:rgba(108,92,231,0.06);line-height:1;margin-bottom:-2rem;pointer-events:none;user-select:none}
+  .phase-header h3{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:0.3rem;letter-spacing:-0.5px}
+  .phase-header p{color:#888;font-size:0.9rem;max-width:500px;margin:0 auto}
+
+  /* ===== CARDS ===== */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+  .content-card{
+    background:rgba(255,255,255,0.02);border:1px solid rgba(108,92,231,0.08);
+    border-radius:18px;padding:1.8rem;transition:all 0.35s;
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+    text-decoration:none;color:inherit;cursor:pointer
+  }
+  .content-card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,0.25);box-shadow:0 15px 40px rgba(108,92,231,0.06)}
+  .content-card:hover .card-arrow{opacity:1;transform:translateX(0)}
+  .card-arrow{position:absolute;top:1.2rem;right:1.2rem;color:#6c5ce7;font-size:1.1rem;opacity:0;transform:translateX(-8px);transition:all 0.3s}
+  .card-platform{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.8rem}
+  .p-ig{color:#e1306c}.p-fb{color:#1877f2}
+  .p-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+  .p-ig .p-dot{background:#e1306c}.p-fb .p-dot{background:#1877f2}
+  .card-type{font-size:0.68rem;color:#666;margin-left:auto}
+  .card-text{flex:1}
+  .card-text h4{font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.5rem;line-height:1.4;letter-spacing:-0.2px}
+  .card-text p{color:#888;font-size:0.83rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card-date{font-size:0.7rem;color:#555;margin-top:0.3rem}
+  .card-metrics{display:flex;gap:1.2rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.04);flex-wrap:wrap}
+  .cm{display:flex;flex-direction:column}
+  .cmv{font-size:1.1rem;font-weight:800;color:#a78bfa;letter-spacing:-0.5px}
+  .cml{font-size:0.65rem;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-top:1px}
+
+  /* ===== RESULTS ===== */
+  #results{padding-bottom:8rem}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+  .result-card{background:linear-gradient(135deg,rgba(108,92,231,0.06),rgba(108,92,231,0.01));border:1px solid rgba(108,92,231,0.1);border-radius:20px;padding:2rem;text-align:center}
+  .result-card .big{font-size:2rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#6c5ce7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .result-card .lbl{color:#888;font-size:0.85rem;margin-top:0.3rem}
+
+  footer{text-align:center;padding:3rem 2rem;color:#555;font-size:0.8rem;border-top:1px solid rgba(255,255,255,0.05);position:relative;z-index:1}
+  footer a{color:#777;text-decoration:none}footer a:hover{color:#a78bfa}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    .hero-grid{grid-template-columns:1fr}
+    .metrics-grid{grid-template-columns:repeat(2,1fr)}
+    .overview-grid{grid-template-columns:1fr}
+    .cards-grid{grid-template-columns:1fr}
+    .result-grid{grid-template-columns:1fr}
+    section{padding:3rem 1.2rem}
+    .phase-num{font-size:3.5rem;margin-bottom:-1.5rem}
+    .hero-info{gap:0.8rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="nav-logo">K<span>.</span>Hu</a>
+    <a href="index.html#projects" class="nav-back"><span data-zh>← 返回作品集</span><span data-en>← Back to Portfolio</span></a>
+  </div>
+  <div class="lang-toggle" id="langToggle" onclick="switchLang()" title="Switch Language">
+    <span class="lang-opt active" data-lang="zh">中</span>
+    <span class="lang-opt" data-lang="en">EN</span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge reveal"><span data-zh>精选项目</span><span data-en>FEATURED PROJECT</span></div>
+        <h1 class="hero-title reveal">
+          <span data-zh>2025 新品发布会</span>
+          <span data-en>2025 New Product Launch</span>
+        </h1>
+        <div class="hero-info reveal">
+          <div class="hero-info-item"><span class="key"><span data-zh>品牌</span><span data-en>Brand</span></span><span class="val">ANTHBOT</span></div>
+          <div class="hero-info-item"><span class="key"><span data-zh>角色</span><span data-en>Role</span></span><span class="val"><span data-zh>社媒运营负责人</span><span data-en>Social Media Lead</span></span></div>
+          <div class="hero-info-item"><span class="key"><span data-zh>时间</span><span data-en>Timeline</span></span><span class="val"><span data-zh>2025.10 — 2025.11</span><span data-en>Oct – Nov 2025</span></span></div>
+        </div>
+      </div>
+      <div class="metrics-grid reveal">
+        <div class="metric-card"><div class="metric-number">122K</div><div class="metric-label"><span data-zh>FB 单帖最高覆盖</span><span data-en>Top FB Reach</span></div></div>
+        <div class="metric-card"><div class="metric-number">88K</div><div class="metric-label"><span data-zh>IG 单帖最高播放</span><span data-en>Top IG Plays</span></div></div>
+        <div class="metric-card"><div class="metric-number">350</div><div class="metric-label"><span data-zh>单帖最高评论</span><span data-en>Top Comments</span></div></div>
+        <div class="metric-card"><div class="metric-number">1,448</div><div class="metric-label"><span data-zh>单帖最高点赞</span><span data-en>Top Likes</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="container">
+    <div class="section-label reveal"><span data-zh>背景</span><span data-en>Background</span></div>
+    <h2 class="section-title reveal">
+      <span data-zh>策略与执行</span>
+      <span data-en>Strategy & Execution</span>
+    </h2>
+    <div class="overview-grid reveal">
+      <div class="overview-text">
+        <p data-zh>ANTHBOT 在其年度<span class="hl">全球渠道商与合作伙伴大会</span>上发布全新 N Series 和 M Series 智能割草机器人产品线。这是品牌自成立以来规模最大的 B2B 活动，也是品牌社媒账号首次承担大型活动传播任务——此前没有任何历史数据或内容模板可供参考。</p>
+        <p data-en>ANTHBOT unveiled its new <span class="hl">N Series and M Series</span> robot mower lineup at its annual Global Dealer & Partner Conference — the brand's largest B2B event to date. This marked the first time the brand's social media channels were tasked with covering a major event, with zero historical benchmarks or content templates to build on.</p>
+        <p data-zh>我独立设计了一套<span class="hl">三阶段社媒传播方案</span>，在团队内部拉通创意、内容与投放资源，统筹 Instagram 与 Facebook 双平台执行，并在此过程中沉淀了可复用的新品发布社媒传播 SOP。</p>
+        <p data-en>I independently designed a <span class="hl">three-phase social media communications framework</span>, aligned creative, content, and paid media resources across the team, and led dual-platform execution on Instagram and Facebook. The resulting playbook has since become the brand's standard operating procedure for product launches.</p>
+      </div>
+      <div>
+        <h3 style="color:#fff;margin-bottom:1rem;font-size:1rem"><span data-zh>我的角色</span><span data-en>My Role</span></h3>
+        <ul class="role-list">
+          <li data-zh>独立策划三阶段社媒传播方案与内容日历</li>
+          <li data-en>Independently designed the three-phase communications plan and content calendar</li>
+          <li data-zh>统筹 Instagram 与 Facebook 跨平台内容执行</li>
+          <li data-en>Led cross-platform content execution across Instagram and Facebook</li>
+          <li data-zh>产出 11 条多形式定制内容（图文 · Reel · 轮播）</li>
+          <li data-en>Produced 11 multi-format content pieces (image posts, Reels, carousels)</li>
+          <li data-zh>沉淀新品发布会社媒传播标准化流程</li>
+          <li data-en>Documented and standardized the product launch social media playbook</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 1: TEASER ===== -->
+<div class="phase-header reveal">
+  <div class="phase-num">01</div>
+  <h3><span data-zh>悬念预热</span><span data-en>Teaser Phase</span></h3>
+  <p><span data-zh>以互动式悬念内容激发受众好奇心，在发布会前建立期待</span><span data-en>Building anticipation through interactive, curiosity-driven content before the event</span></p>
+</div>
+<section style="padding-top:1rem"><div class="container"><div class="cards-grid">
+
+<a href="https://www.instagram.com/p/DQcHZa7j3_1/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type"><span data-zh>图片</span><span data-en>Image</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>填字游戏互动帖</h4><h4 data-en>Crossword Puzzle Teaser</h4>
+    <p data-zh>将新品核心特性设计为填字游戏，用户通过解密参与互动。评论区成为品牌与用户对话的主阵地。</p>
+    <p data-en>Designed a crossword puzzle embedding core product features. Users engaged through decoding — the comment section became the primary conversation hub.</p>
+    <div class="card-date">10/30/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">350</span><span class="cml"><span data-zh>评论</span><span data-en>Comments</span></span></div><div class="cm"><span class="cmv">233</span><span class="cml"><span data-zh>赞</span><span data-en>Likes</span></span></div><div class="cm"><span class="cmv">616</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+<a href="https://www.facebook.com/anthbot/posts/pfbid07BmUrabSnbbUxg85RGLVEE7gR2KwbJbcwyFWydgE59uP31AHg7w23sdRKSBcwpZ7l" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-fb"><span class="p-dot"></span> Facebook<span class="card-type"><span data-zh>图片</span><span data-en>Image</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>倒计时 5 天 · 填字游戏</h4><h4 data-en>5 Days Left · Crossword Puzzle</h4>
+    <p data-zh>同款悬念内容 Facebook 同步分发，配合社群互动引导 B2B 受众参与猜测新品特性。</p>
+    <p data-en>Same teaser content distributed on Facebook, engaging B2B audiences to speculate on new product features.</p>
+    <div class="card-date">10/30/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">2,304</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+<a href="https://www.instagram.com/reel/DQhNllggDok/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type">Reel</span></div>
+  <div class="card-text">
+    <h4 data-zh>Mow Made Easy · 倒计时 3 天</h4><h4 data-en>Mow Made Easy · 3 Days to Go</h4>
+    <p data-zh>"Nothing more. Nothing less." 极简文案配合产品局部特写镜头，传递品牌克制而自信的调性。</p>
+    <p data-en>"Nothing more. Nothing less." Minimalist copy paired with tight product close-ups, conveying understated brand confidence.</p>
+    <div class="card-date">11/01/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">88,468</span><span class="cml"><span data-zh>播放</span><span data-en>Plays</span></span></div><div class="cm"><span class="cmv">54</span><span class="cml"><span data-zh>赞</span><span data-en>Likes</span></span></div></div>
+</a>
+
+<a href="https://www.facebook.com/reel/2064791334267764/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-fb"><span class="p-dot"></span> Facebook<span class="card-type">Reel</span></div>
+  <div class="card-text">
+    <h4 data-zh>发布日期正式公布</h4><h4 data-en>Launch Date Reveal</h4>
+    <p data-zh>"New Product Debut · November 4." 发布会日期正式公布，简洁有力的倒计时视频引发大规模传播。</p>
+    <p data-en>"New Product Debut · November 4." The official launch date announcement, a clean and punchy countdown that drove broad reach.</p>
+    <div class="card-date">11/01/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">89,573</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+<a href="https://www.instagram.com/reel/DQmM4vhCYtM/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type">Reel</span></div>
+  <div class="card-text">
+    <h4 data-zh>24 小时终极倒计时</h4><h4 data-en>24 Hours Final Countdown</h4>
+    <p data-zh>"Don't blink." 紧张感拉满的终极倒计时，将受众期待推至发布前最高点。</p>
+    <p data-en>"Don't blink." A tension-packed final countdown that pushed anticipation to its peak before launch day.</p>
+    <div class="card-date">11/03/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">19,204</span><span class="cml"><span data-zh>播放</span><span data-en>Plays</span></span></div></div>
+</a>
+
+</div></div></section>
+
+<!-- ===== PHASE 2: LAUNCH ===== -->
+<div class="phase-header reveal">
+  <div class="phase-num">02</div>
+  <h3><span data-zh>发布引爆</span><span data-en>Launch Phase</span></h3>
+  <p><span data-zh>发布会当天及后续产品官宣，集中释放核心信息，最大化内容密度</span><span data-en>Concentrated product announcements during and after the event, maximizing content density</span></p>
+</div>
+<section style="padding-top:1rem"><div class="container"><div class="cards-grid">
+
+<a href="https://www.instagram.com/p/DQwgHx2jPuJ/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type"><span data-zh>轮播</span><span data-en>Carousel</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>N Series 正式发布</h4><h4 data-en>N Series Official Launch</h4>
+    <p data-zh>四合一智能草坪护理系统核心卖点首次公开。多图轮播完整展示产品功能矩阵与差异化优势。</p>
+    <p data-en>Debut of the 4-in-1 smart lawn care system. Multi-image carousel showcased the full product feature matrix and key differentiators.</p>
+    <div class="card-date">11/07/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">16,555</span><span class="cml"><span data-zh>播放</span><span data-en>Plays</span></span></div></div>
+</a>
+
+<a href="https://www.facebook.com/anthbot/posts/pfbid08UuQE1rPWMQnAfH4t18k7tEqyuYcZLwVBwzit5YWWSMVivCMiwWC6138n3DiJa11l" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-fb"><span class="p-dot"></span> Facebook<span class="card-type"><span data-zh>图片</span><span data-en>Image</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>N Series · Facebook 发布</h4><h4 data-en>N Series · Facebook Launch</h4>
+    <p data-zh>面向 B2B 经销商网络的产品发布帖，侧重技术参数与商业价值沟通，精准触达渠道合作伙伴。</p>
+    <p data-en>B2B-facing product announcement targeting the dealer network, with emphasis on technical specs and commercial value proposition.</p>
+    <div class="card-date">11/07/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">46,674</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+<a href="https://www.instagram.com/p/DQzE3trDaUE/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type"><span data-zh>轮播</span><span data-en>Carousel</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>M Series 正式发布</h4><h4 data-en>M Series Official Launch</h4>
+    <p data-zh>"The best gateway to robotic lawn care." M5 与 M5 LiDAR 双型号亮相，主打入门级定位与领先性价比。</p>
+    <p data-en>"The best gateway to robotic lawn care." Dual debut of M5 and M5 LiDAR, positioned as the accessible entry point with best-in-class value.</p>
+    <div class="card-date">11/08/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">389</span><span class="cml"><span data-zh>赞</span><span data-en>Likes</span></span></div><div class="cm"><span class="cmv">5,784</span><span class="cml"><span data-zh>播放</span><span data-en>Plays</span></span></div></div>
+</a>
+
+<a href="https://www.facebook.com/anthbot/posts/pfbid0RnyujLtJwFNwqAREuTfF7BNbpLR5vRW8dPVDTbbUt4FAV6iKx8LASEMKtcxbHQHYl" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-fb"><span class="p-dot"></span> Facebook<span class="card-type"><span data-zh>图片</span><span data-en>Image</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>M Series · Facebook 发布</h4><h4 data-en>M Series · Facebook Launch</h4>
+    <p data-zh>同期 Facebook 分发，面向更广泛的经销商网络与终端消费者。该帖成为发布周期内覆盖量最高的内容。</p>
+    <p data-en>Simultaneous Facebook distribution reaching both dealer networks and end consumers. This post achieved the highest reach of the entire campaign cycle.</p>
+    <div class="card-date">11/08/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">122,725</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+</div></div></section>
+
+<!-- ===== PHASE 3: MOMENTUM ===== -->
+<div class="phase-header reveal">
+  <div class="phase-num">03</div>
+  <h3><span data-zh>热度延续</span><span data-en>Momentum Phase</span></h3>
+  <p><span data-zh>发布会后持续输出内容，延长 campaign 生命周期，将活动声量转化为品牌认知</span><span data-en>Sustaining post-event content output to extend the campaign lifecycle and convert event buzz into lasting brand awareness</span></p>
+</div>
+<section style="padding-top:1rem"><div class="container"><div class="cards-grid">
+
+<a href="https://www.instagram.com/p/DQ7H0XPCNyT/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type"><span data-zh>轮播</span><span data-en>Carousel</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>发布会里程碑复盘</h4><h4 data-en>Launch Milestone Recap</h4>
+    <p data-zh>"A new milestone achieved!" 多图回顾发布会高光时刻，向受众传递品牌势能与行业影响力。</p>
+    <p data-en>"A new milestone achieved!" Multi-image recap of event highlights, signaling brand momentum and industry influence to the audience.</p>
+    <div class="card-date">11/11/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">1,448</span><span class="cml"><span data-zh>赞</span><span data-en>Likes</span></span></div><div class="cm"><span class="cmv">8,608</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+<a href="https://www.facebook.com/anthbot/posts/pfbid0FuxQii9jwe1bWmaSZv8qTShRFntP7Xqb9CvegDBDomhZghZAKfuSpHMkeg4ZDXyUl" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-fb"><span class="p-dot"></span> Facebook<span class="card-type"><span data-zh>图片</span><span data-en>Image</span></span></div>
+  <div class="card-text">
+    <h4 data-zh>发布会里程碑 · Facebook</h4><h4 data-en>Milestone Recap · Facebook</h4>
+    <p data-zh>同款复盘内容 Facebook 同步，面向 B2B 受众强调活动规模、行业影响力与品牌发展势头。</p>
+    <p data-en>Equivalent recap on Facebook, emphasizing event scale, industry presence, and brand growth trajectory for B2B audiences.</p>
+    <div class="card-date">11/11/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">34,254</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+<a href="https://www.instagram.com/reel/DRNQQGOATSE/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-ig"><span class="p-dot"></span> Instagram<span class="card-type">Reel</span></div>
+  <div class="card-text">
+    <h4 data-zh>发布会现场花絮 Reel</h4><h4 data-en>Behind-the-Scenes Event Reel</h4>
+    <p data-zh>"Energy, sunshine, and smart lawn magic." 轻松温暖的活动花絮，展现品牌人性化的一面。</p>
+    <p data-en>"Energy, sunshine, and smart lawn magic." Light, warm event footage that revealed the human side of the brand.</p>
+    <div class="card-date">11/18/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">10,270</span><span class="cml"><span data-zh>播放</span><span data-en>Plays</span></span></div><div class="cm"><span class="cmv">53</span><span class="cml"><span data-zh>赞</span><span data-en>Likes</span></span></div></div>
+</a>
+
+<a href="https://www.facebook.com/reel/3848804088749190/" target="_blank" class="content-card reveal">
+  <span class="card-arrow">↗</span>
+  <div class="card-platform p-fb"><span class="p-dot"></span> Facebook<span class="card-type">Reel</span></div>
+  <div class="card-text">
+    <h4 data-zh>产品线舞台亮相 Reel</h4><h4 data-en>On-Stage Lineup Reel</h4>
+    <p data-zh>"Meet the new ANTHBOT lineup — exactly as it ran onstage." 真实舞台画面强化发布会的专业感与仪式感。</p>
+    <p data-en>"Meet the new ANTHBOT lineup — exactly as it ran onstage." Authentic stage footage reinforcing the professionalism and ceremony of the launch event.</p>
+    <div class="card-date">11/25/2025</div>
+  </div>
+  <div class="card-metrics"><div class="cm"><span class="cmv">25,652</span><span class="cml"><span data-zh>覆盖</span><span data-en>Reach</span></span></div></div>
+</a>
+
+</div></div></section>
+
+<!-- ===== RESULTS ===== -->
+<section id="results">
+  <div class="container">
+    <div class="section-label reveal"><span data-zh>成果</span><span data-en>Results</span></div>
+    <h2 class="section-title reveal">
+      <span data-zh>关键数据</span>
+      <span data-en>Key Metrics</span>
+    </h2>
+    <p class="section-sub reveal">
+      <span data-zh>三阶段策略将 B2B 经销商大会转化为品牌层级的社媒事件。该传播方案已沉淀为品牌标准化流程，应用于后续所有新品发布项目。</span>
+      <span data-en>The three-phase framework transformed a B2B dealer conference into a brand-level social media moment. The playbook has since been adopted as the brand's standard operating procedure for all future product launches.</span>
+    </p>
+    <div class="result-grid reveal">
+      <div class="result-card"><div class="big">122K+</div><div class="lbl"><span data-zh>Facebook 单帖最高覆盖</span><span data-en>Top Facebook Post Reach</span></div></div>
+      <div class="result-card"><div class="big">88K+</div><div class="lbl"><span data-zh>Instagram 单帖最高播放</span><span data-en>Top Instagram Reel Plays</span></div></div>
+      <div class="result-card"><div class="big">350</div><div class="lbl"><span data-zh>单帖最高评论互动</span><span data-en>Top Post Comments</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Kyra Hu · <a href="index.html"><span data-zh>返回作品集</span><span data-en>Back to Portfolio</span></a></p></footer>
+
+<script>
+(function(){const c=document.getElementById('bg-canvas'),ctx=c.getContext('2d');let ps=[];function R(){c.width=innerWidth;c.height=innerHeight}R();addEventListener('resize',R);class P{constructor(){this.reset();this.y=Math.random()*c.height}reset(){this.x=Math.random()*c.width;this.y=-10;this.s=Math.random()*1.5+0.5;this.sp=Math.random()*0.4+0.1;this.o=Math.random()*0.5+0.1;this.w=Math.random()*Math.PI*2}update(){this.y+=this.sp;this.w+=0.01;this.x+=Math.sin(this.w)*0.3;if(this.y>c.height+10){this.reset();this.y=-10}}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(108,92,231,${this.o})`;ctx.fill()}}for(let i=0;i<60;i++)ps.push(new P());function A(){ctx.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.update();p.draw()});requestAnimationFrame(A)}A()})();
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ===== LANGUAGE SWITCHER =====
+function switchLang(){const h=document.documentElement;const cur=h.lang==='zh-CN'?'en':'zh-CN';h.lang=cur;localStorage.setItem('lang',cur);document.querySelectorAll('.lang-opt').forEach(o=>o.classList.toggle('active',o.dataset.lang===cur))}
+(function(){const saved=localStorage.getItem('lang')||'zh-CN';document.documentElement.lang=saved;document.querySelectorAll('.lang-opt').forEach(o=>o.classList.toggle('active',o.dataset.lang===saved))})();
+</script>
+
+</body>
+</html>
