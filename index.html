@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kyra Hu — Overseas Social Media Operations & Integrated Marketing Specialist. Portfolio showcasing data-driven campaigns, brand growth strategies, and creative content for smart hardware brands going global.">
+<title>Kyra Hu — Portfolio</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #0a0a14;
+    color: #e0e0e0;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection{background:#6c5ce7;color:#fff}
+
+  /* ===== BACKGROUND CANVAS ===== */
+  #bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+  /* ===== NAVIGATION ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:1.2rem 2rem;
+    display:flex;justify-content:space-between;align-items:center;
+    transition: all 0.3s ease;
+  }
+  nav.scrolled{
+    background:rgba(10,10,20,0.85);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(108,92,231,0.15);
+    padding:0.8rem 2rem;
+  }
+  .nav-logo{font-weight:800;font-size:1.4rem;letter-spacing:-0.5px;color:#fff;text-decoration:none}
+  .nav-logo span{color:#6c5ce7}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{
+    color:#aaa;text-decoration:none;font-size:0.9rem;font-weight:500;
+    transition:color 0.3s;position:relative
+  }
+  .nav-links a:hover,.nav-links a.active{color:#fff}
+  .nav-links a::after{
+    content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+    background:linear-gradient(90deg,#6c5ce7,#a855f7);
+    transition:width 0.3s
+  }
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:101}
+  .hamburger span{width:24px;height:2px;background:#fff;transition:0.3s;border-radius:2px}
+  .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+  /* ===== SECTIONS ===== */
+  section{position:relative;z-index:1;padding:6rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+
+  /* ===== HERO ===== */
+  #hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding-top:4rem
+  }
+  .hero-content{text-align:center;max-width:800px}
+  .hero-badge{
+    display:inline-block;padding:0.4rem 1.2rem;margin-bottom:2rem;
+    border:1px solid rgba(108,92,231,0.3);border-radius:50px;
+    font-size:0.85rem;color:#a78bfa;letter-spacing:1px;
+    background:rgba(108,92,231,0.05);
+    animation:fadeInUp 0.8s ease
+  }
+  .hero-name{
+    font-size:clamp(3rem, 7vw, 5.5rem);font-weight:900;line-height:1.1;
+    letter-spacing:-2px;margin-bottom:0.5rem;
+    background:linear-gradient(135deg,#fff 0%,#a78bfa 50%,#6c5ce7 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    animation:fadeInUp 0.8s ease 0.1s both
+  }
+  .hero-subtitle{
+    font-size:clamp(1.1rem, 2.5vw, 1.4rem);color:#999;margin-bottom:1.5rem;
+    font-weight:400;letter-spacing:-0.3px;
+    animation:fadeInUp 0.8s ease 0.2s both
+  }
+  .hero-tagline{
+    font-size:1rem;color:#777;max-width:600px;margin:0 auto 2.5rem;
+    animation:fadeInUp 0.8s ease 0.3s both
+  }
+  .hero-cta{
+    display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+    animation:fadeInUp 0.8s ease 0.4s both
+  }
+  .btn{
+    padding:0.75rem 2rem;border-radius:8px;font-weight:600;font-size:0.95rem;
+    cursor:pointer;transition:all 0.3s;text-decoration:none;border:none;
+    letter-spacing:-0.2px
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#6c5ce7,#a855f7);color:#fff;
+    box-shadow:0 4px 20px rgba(108,92,231,0.3)
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,0.45)}
+  .btn-outline{
+    background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.2)
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.4)}
+
+  /* ===== SECTION HEADERS ===== */
+  .section-label{
+    display:inline-block;font-size:0.8rem;letter-spacing:3px;color:#6c5ce7;
+    text-transform:uppercase;margin-bottom:0.8rem;font-weight:600
+  }
+  .section-title{
+    font-size:clamp(2rem, 4vw, 2.8rem);font-weight:800;letter-spacing:-1px;
+    margin-bottom:1rem;color:#fff;line-height:1.2
+  }
+  .section-desc{color:#888;max-width:600px;margin-bottom:3rem;font-size:1.05rem}
+
+  /* ===== STATS ===== */
+  #stats{padding:5rem 2rem}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .stat-card{
+    background:rgba(255,255,255,0.03);border:1px solid rgba(108,92,231,0.1);
+    border-radius:16px;padding:2rem 1.5rem;text-align:center;
+    transition:all 0.3s;position:relative;overflow:hidden
+  }
+  .stat-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(108,92,231,0.3),transparent)
+  }
+  .stat-card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,0.3)}
+  .stat-number{font-size:2.8rem;font-weight:900;letter-spacing:-1px;
+    background:linear-gradient(135deg,#a78bfa,#6c5ce7);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text
+  }
+  .stat-label{font-size:0.85rem;color:#777;margin-top:0.3rem;font-weight:500}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .about-text p{color:#aaa;margin-bottom:1.2rem;font-size:1.02rem}
+  .about-text .highlight{color:#a78bfa;font-weight:600}
+  .about-highlights{display:flex;flex-direction:column;gap:1rem}
+  .highlight-card{
+    background:rgba(255,255,255,0.02);border:1px solid rgba(108,92,231,0.1);
+    border-radius:12px;padding:1.2rem 1.5rem;transition:all 0.3s
+  }
+  .highlight-card:hover{background:rgba(108,92,231,0.05);border-color:rgba(108,92,231,0.25)}
+  .highlight-card .icon{font-size:1.5rem;margin-bottom:0.4rem}
+  .highlight-card h4{color:#fff;font-size:0.95rem;margin-bottom:0.2rem}
+  .highlight-card p{color:#888;font-size:0.85rem;line-height:1.5}
+
+  /* ===== EXPERIENCE TIMELINE ===== */
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+    background:linear-gradient(180deg,rgba(108,92,231,0.4),rgba(108,92,231,0.05))
+  }
+  .timeline-item{position:relative;margin-bottom:3rem;padding-left:2rem}
+  .timeline-item::before{
+    content:'';position:absolute;left:-2.1rem;top:0.4rem;width:12px;height:12px;
+    border-radius:50%;background:#6c5ce7;border:3px solid #0a0a14;
+    box-shadow:0 0 15px rgba(108,92,231,0.4)
+  }
+  .timeline-date{font-size:0.8rem;color:#6c5ce7;letter-spacing:2px;font-weight:600;margin-bottom:0.3rem}
+  .timeline-company{font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
+  .timeline-role{font-size:0.95rem;color:#a78bfa;margin-bottom:0.8rem}
+  .timeline-details{list-style:none}
+  .timeline-details li{
+    color:#999;font-size:0.9rem;margin-bottom:0.4rem;padding-left:1.2rem;
+    position:relative;line-height:1.6
+  }
+  .timeline-details li::before{
+    content:'→';position:absolute;left:0;color:#6c5ce7;font-weight:700
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+  .project-card{
+    background:rgba(255,255,255,0.02);border:1px solid rgba(108,92,231,0.08);
+    border-radius:16px;padding:2rem;transition:all 0.3s;cursor:pointer;
+    position:relative;overflow:hidden
+  }
+  .project-card::after{
+    content:'';position:absolute;inset:0;border-radius:16px;padding:1px;
+    background:linear-gradient(135deg,transparent,rgba(108,92,231,0.2),transparent);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity 0.3s
+  }
+  .project-card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,0.2)}
+  .project-card:hover::after{opacity:1}
+  .project-meta{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .project-tag{
+    font-size:0.7rem;padding:0.2rem 0.7rem;border-radius:50px;
+    background:rgba(108,92,231,0.1);color:#a78bfa;letter-spacing:0.5px
+  }
+  .project-card h3{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:0.6rem}
+  .project-card p{color:#999;font-size:0.88rem;line-height:1.6;margin-bottom:1rem}
+  .project-metrics{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .project-metric{text-align:center}
+  .project-metric .value{font-size:1.2rem;font-weight:800;color:#a78bfa}
+  .project-metric .label{font-size:0.7rem;color:#777;text-transform:uppercase;letter-spacing:0.5px}
+
+  /* ===== SKILLS ===== */
+  .skills-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+  .skill-group{
+    background:rgba(255,255,255,0.02);border:1px solid rgba(108,92,231,0.08);
+    border-radius:12px;padding:1.5rem
+  }
+  .skill-group h4{color:#fff;font-size:0.95rem;margin-bottom:0.8rem;font-weight:700}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .skill-tag{
+    font-size:0.78rem;padding:0.3rem 0.8rem;border-radius:6px;
+    background:rgba(108,92,231,0.08);color:#bbb;
+    border:1px solid rgba(108,92,231,0.1);transition:all 0.3s
+  }
+  .skill-tag:hover{background:rgba(108,92,231,0.18);color:#fff;border-color:rgba(108,92,231,0.3)}
+
+  /* ===== CONTACT ===== */
+  #contact{text-align:center;padding-bottom:8rem}
+  #contact .section-desc{margin:0 auto 2rem}
+  .contact-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+  .contact-link{
+    color:#aaa;text-decoration:none;font-size:1rem;transition:color 0.3s;
+    display:flex;align-items:center;gap:0.5rem
+  }
+  .contact-link:hover{color:#a78bfa}
+  .contact-link .icon{font-size:1.2rem}
+
+  /* ===== FOOTER ===== */
+  footer{
+    text-align:center;padding:2rem;color:#555;font-size:0.8rem;
+    border-top:1px solid rgba(255,255,255,0.05)
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px){
+    .nav-links{display:none}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;
+      background:rgba(10,10,20,0.98);justify-content:center;align-items:center;
+      gap:2rem;font-size:1.3rem;backdrop-filter:blur(20px)
+    }
+    .hamburger{display:flex}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .projects-grid{grid-template-columns:1fr}
+    section{padding:4rem 1.2rem}
+    .timeline{padding-left:1.5rem}
+    .timeline-item{padding-left:1.5rem}
+  }
+
+  @media (max-width: 480px){
+    .stats-grid{grid-template-columns:1fr 1fr;gap:0.8rem}
+    .stat-card{padding:1.2rem 0.8rem}
+    .stat-number{font-size:2rem}
+    .hero-name{font-size:2.5rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- === NAVIGATION === -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">K<span>.</span>Hu</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" class="active">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- === HERO === -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">OVERSEAS SOCIAL MEDIA &amp; INTEGRATED MARKETING</div>
+    <h1 class="hero-name">Kyra Hu</h1>
+    <p class="hero-subtitle">Helping smart hardware brands win on the global stage</p>
+    <p class="hero-tagline">
+      Data-driven social media strategist bridging Chinese innovation with North
+      American and European audiences. I turn brand stories into measurable growth.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- === STATS === -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number" data-count="813">0</div>
+        <div class="stat-label">YouTube Follower Growth in 6 Months</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-count="10">0</div>
+        <div class="stat-label">Million+ Quarterly Exposure</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-count="47">0</div>
+        <div class="stat-label">Million+ Single Campaign Impressions</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-count="8">0</div>
+        <div class="stat-label">% Avg Monthly Engagement Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === ABOUT === -->
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal">About</div>
+    <h2 class="section-title reveal">From quantitative finance to creative strategy</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm Kyra, an <span class="highlight">overseas social media operations specialist</span>
+          based in Shenzhen, with an M.A. in Journalism &amp; Communication from Shenzhen University
+          and a B.A. in Mathematical Finance. I bring a rare combination of analytical rigor and
+          creative storytelling to every campaign.
+        </p>
+        <p>
+          Currently at <span class="highlight">LeDong Robot</span>, I lead the @ANTHBOT brand's
+          global social media strategy — from 0-to-1 account building to integrated marketing
+          campaigns spanning YouTube, Instagram, Facebook, and TikTok.
+        </p>
+        <p>
+          Before that, I was at <span class="highlight">Roborock</span>, where I helped scale
+          their North American social presence and contributed to viral campaigns reaching
+          tens of millions of users.
+        </p>
+        <p>
+          I believe the best brand marketing lives at the intersection of <span class="highlight">data, culture, and creativity</span> —
+          and I'm passionate about bringing smart hardware products to global audiences.
+        </p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-card">
+          <div class="icon">🎯</div>
+          <h4>Global Social Media Strategy</h4>
+          <p>End-to-end content strategy &amp; execution for NA &amp; EU markets</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">📊</div>
+          <h4>Data-Driven Optimization</h4>
+          <p>Quantitative research background; analytics-informed creative decisions</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">🤖</div>
+          <h4>AI-Augmented Workflow</h4>
+          <p>Leveraging Claude &amp; Gemini to accelerate ideation and competitive analysis</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">🌍</div>
+          <h4>Cross-Cultural Communication</h4>
+          <p>English business proficiency; experienced in global creator partnerships</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === EXPERIENCE === -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-title reveal">Where I've made an impact</h2>
+    <p class="section-desc reveal">A timeline of roles that shaped my expertise in global brand marketing and social media operations.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">JUL 2025 — PRESENT</div>
+        <div class="timeline-company">LeDong Robot — ANTHBOT Brand</div>
+        <div class="timeline-role">Overseas Social Media Operations · Brand Marketing Dept · Shenzhen</div>
+        <ul class="timeline-details">
+          <li>Full-year content strategy &amp; daily operations across YouTube, Instagram, Facebook, and TikTok</li>
+          <li>10M+ quarterly exposure; 813% YouTube follower growth and 80% Instagram growth in 6 months</li>
+          <li>Led sports celebrity endorsement project — creative strategy through omnichannel execution</li>
+          <li>Built Facebook brand community with standardized user response knowledge base</li>
+          <li>Established seed user program; scaled PGC/KOC network producing 30+ quality UGC assets</li>
+          <li>Deep involvement in new product launch IMC campaigns and TVC production</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">JUN 2024 — DEC 2024</div>
+        <div class="timeline-company">Roborock (Stone Technology)</div>
+        <div class="timeline-role">Overseas Social Media Operations (Full-Time Intern) · North America Marketing · Shenzhen</div>
+        <ul class="timeline-details">
+          <li>Managed Roborock Global social accounts; end-to-end creative asset workflow</li>
+          <li>Key contributor to "Send to Space" viral campaign — 47.1M+ impressions, 300K+ net new followers in 1 month</li>
+          <li>Authored quarterly competitive strategy reports; SOP adopted as department-wide template</li>
+          <li>Competitive insights drove localization improvements for 3 product lines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === PROJECTS === -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">Featured Projects</div>
+    <h2 class="section-title reveal">Campaigns that moved the needle</h2>
+    <p class="section-desc reveal">Selected projects demonstrating end-to-end campaign execution, from strategy through content production to measurable results.</p>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">Product Launch</span>
+          <span class="project-tag">Social Media</span>
+          <span class="project-tag">IMC</span>
+        </div>
+        <h3>New Product Launch — Dealer Conference</h3>
+        <p>Independently designed a three-phase social media communications plan (teaser → launch → momentum) for a major product unveiling. Coordinated cross-platform content production and real-time engagement.</p>
+        <div class="project-metrics">
+          <div class="project-metric"><div class="value">25.1%</div><div class="label">Engagement Rate</div></div>
+          <div class="project-metric"><div class="value">8,000+</div><div class="label">New Followers</div></div>
+          <div class="project-metric"><div class="value">3M+</div><div class="label">Total Exposure</div></div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">Sports Marketing</span>
+          <span class="project-tag">Brand Ambassador</span>
+          <span class="project-tag">IMC</span>
+        </div>
+        <h3>Brand Ambassador Sports Marketing Campaign</h3>
+        <p>End-to-end execution of a sports celebrity IP integration — the brand's first foray into sports marketing. Led creative concept development, social content planning, filming coordination, and official landing page launch.</p>
+        <div class="project-metrics">
+          <div class="project-metric"><div class="value">First-Ever</div><div class="label">Sports Marketing</div></div>
+          <div class="project-metric"><div class="value">Omnichannel</div><div class="label">Distribution</div></div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-meta">
+          <span class="project-tag">Viral Campaign</span>
+          <span class="project-tag">Short Video</span>
+          <span class="project-tag">Content</span>
+        </div>
+        <h3>Send to Space — Viral Video Campaign</h3>
+        <p>Played a key role in Roborock's "Send to Space" short-video marketing initiative. Contributed to content strategy and creative execution that captured global attention and drove massive follower acquisition.</p>
+        <div class="project-metrics">
+          <div class="project-metric"><div class="value">47.1M+</div><div class="label">Impressions</div></div>
+          <div class="project-metric"><div class="value">300K+</div><div class="label">New Followers/Mo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SKILLS === -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">Skills &amp; Tools</div>
+    <h2 class="section-title reveal">What I work with</h2>
+    <p class="section-desc reveal">A toolkit built for modern, AI-augmented brand marketing in the global arena.</p>
+    <div class="skills-container">
+      <div class="skill-group reveal">
+        <h4>Social Platforms</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">YouTube</span>
+          <span class="skill-tag">Instagram</span>
+          <span class="skill-tag">Facebook</span>
+          <span class="skill-tag">TikTok</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Creative &amp; Design</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">CapCut</span>
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>AI &amp; Automation</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Claude Code</span>
+          <span class="skill-tag">Gemini Gem</span>
+          <span class="skill-tag">AI Content Gen</span>
+          <span class="skill-tag">Data Analysis</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Marketing Disciplines</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Integrated Marketing</span>
+          <span class="skill-tag">Influencer/KOL</span>
+          <span class="skill-tag">Community Ops</span>
+          <span class="skill-tag">Competitive Intel</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Productivity</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Office</span>
+          <span class="skill-tag">Lark (Feishu)</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Chinese — Native</span>
+          <span class="skill-tag">English — Business Proficient</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === CONTACT === -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">Contact</div>
+    <h2 class="section-title reveal">Let's connect</h2>
+    <p class="section-desc reveal">I'm always open to discussing new opportunities in overseas brand marketing, social media strategy, and the smart hardware going-global space.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:KyraHu_1125@163.com" class="contact-link">
+        <span class="icon">✉</span> KyraHu_1125@163.com
+      </a>
+      <span class="contact-link">
+        <span class="icon">📱</span> +86 137-5046-8384
+      </span>
+      <span class="contact-link">
+        <span class="icon">📍</span> Shenzhen, China
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Kyra Hu. Built with care.</p>
+</footer>
+
+<script>
+/* ===== BACKGROUND PARTICLES ===== */
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouse = {x:0,y:0};
+
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  class Particle{
+    constructor(){
+      this.reset();
+      this.y = Math.random() * canvas.height;
+    }
+    reset(){
+      this.x = Math.random() * canvas.width;
+      this.y = -10;
+      this.size = Math.random() * 1.5 + 0.5;
+      this.speed = Math.random() * 0.4 + 0.1;
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.wobble = Math.random() * Math.PI * 2;
+    }
+    update(){
+      this.y += this.speed;
+      this.wobble += 0.01;
+      this.x += Math.sin(this.wobble) * 0.3;
+
+      // Slight attraction to mouse
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if(dist < 150){
+        this.x += dx * 0.001;
+        this.y += dy * 0.001;
+      }
+
+      if(this.y > canvas.height + 10){
+        this.reset();
+        this.y = -10;
+      }
+      if(this.x < -10) this.x = canvas.width + 10;
+      if(this.x > canvas.width + 10) this.x = -10;
+    }
+    draw(){
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(108,92,231,${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for(let i=0;i<80;i++) particles.push(new Particle());
+
+  document.addEventListener('mousemove', e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {p.update();p.draw();});
+
+    // Draw subtle connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < 100){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(108,92,231,${0.03 * (1 - dist/100)})`;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ===== NAVIGATION ===== */
+const navbar = document.getElementById('navbar');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  // Update active nav link
+  const sections = document.querySelectorAll('section[id]');
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+// Close menu on link click
+navLinks.forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}));
+
+/* ===== SCROLL REVEAL ===== */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, {threshold:0.15,rootMargin:'0px 0px -50px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ===== COUNTER ANIMATION ===== */
+let counted = new Set();
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting && !counted.has(entry.target)){
+      counted.add(entry.target);
+      const target = parseInt(entry.target.dataset.count);
+      const suffix = entry.target.dataset.count === '47' || entry.target.dataset.count === '47.1' ? 'M+' :
+                     entry.target.dataset.count === '10' ? 'M+' :
+                     entry.target.dataset.count === '813' ? '%' :
+                     entry.target.dataset.count === '8' ? '%' : '';
+      let current = 0;
+      const increment = target / 50;
+      const timer = setInterval(() => {
+        current += increment;
+        if(current >= target){
+          current = target;
+          clearInterval(timer);
+          entry.target.textContent = target + suffix;
+        } else {
+          entry.target.textContent = Math.floor(current) + suffix;
+        }
+      }, 30);
+    }
+  });
+}, {threshold:0.5});
+
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>
